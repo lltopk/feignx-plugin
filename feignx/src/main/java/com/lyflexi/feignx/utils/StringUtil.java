@@ -28,4 +28,37 @@ public final class StringUtil {
     public static boolean isNotBlank(String str) {
         return !isBlank(str);
     }
+
+    /**
+     * 规范化 URL 路径：合并连续 '/'、确保非空路径以 '/' 开头、去除长度大于 1 时的末尾 '/'
+     */
+    public static String normalizePath(String path) {
+        if (isBlank(path)) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder(path.length());
+        boolean prevSlash = false;
+        for (int i = 0; i < path.length(); i++) {
+            char c = path.charAt(i);
+            if (c == '/') {
+                if (!prevSlash) {
+                    sb.append(c);
+                    prevSlash = true;
+                }
+            } else {
+                sb.append(c);
+                prevSlash = false;
+            }
+        }
+        if (sb.length() == 0) {
+            return "";
+        }
+        if (sb.charAt(0) != '/') {
+            sb.insert(0, '/');
+        }
+        if (sb.length() > 1 && sb.charAt(sb.length() - 1) == '/') {
+            sb.deleteCharAt(sb.length() - 1);
+        }
+        return sb.toString();
+    }
 }

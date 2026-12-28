@@ -210,7 +210,7 @@ public class AnnotationParserUtils {
      */
     public static HttpMappingInfo getValue(PsiAnnotation annotation, HttpMappingInfo httpMappingInfo, PsiMethod method) {
         String path = getValueFromRestful(annotation);
-        httpMappingInfo.setPath(httpMappingInfo.getPath() + path);
+        httpMappingInfo.setPath(StringUtil.normalizePath(httpMappingInfo.getPath() + path));
         extractSwaggerInfo(method, httpMappingInfo);
         return httpMappingInfo;
     }
